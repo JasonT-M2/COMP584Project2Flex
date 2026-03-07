@@ -1,0 +1,272 @@
+/* Border box declaration 
+https://www.paulirish.com/2012/box-sizing-border-box-ftw/ */
+html {
+  box-sizing: border-box;
+}
+/* inherit border-box on all elements in the universe and before and after
+ */
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: Arial, Geneva, sans-serif;
+  background-color: #0d0d0d;
+}
+a {
+  color: #7fe7ff;
+}
+.wrapper {
+  width: 97%;
+  max-width: 1200px;
+  margin: 0 auto;
+  float: none;
+  background-color: #0d0d0d;
+}
+
+div img {
+  width: 100%;
+  max-width: 225px;
+}
+
+/* grid system -- mobile first! */
+/* flex contatiner */
+
+.row {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+h1 {
+  text-align: center;
+  color: #f5f5f5;
+  font-size: 72px;
+}
+
+/* This whole gradient shadow text thing is a css style i found on google just to make the 
+H1 header on the top of the page really have good visual depth*/
+.gradient-shadow-text {
+  position: relative; /* Essential for positioning the pseudo-element */
+  /* Make the main text transparent to reveal the gradient background */
+  background: linear-gradient(to right, #00008b, red);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* Fallback for browsers that don't support text-fill-color */
+  font-size: 72px; /* Example font size */
+  font-weight: bold;
+}
+
+.gradient-shadow-text::before {
+  content: attr(data-text); /* Replicate the text content */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1; /* Place the shadow layer behind the main text */
+  /* Apply a solid color shadow with the text-shadow property */
+  text-shadow:
+    3px 3px 1px #000,
+    -3px -3px 1px #555; /* Multiple shadows can add dimension */
+  color: #000; /* Color of the shadow layer's text */
+  /* Ensure the pseudo-element also inherits size/position correctly */
+  width: 100%;
+  height: 100%;
+}
+
+h2,
+h3 {
+  color: #f5f5f5;
+  font-size: 28px;
+}
+
+/* attribute selector to give some margin between columns and apply styles to flex items */
+
+[class*="col-"] {
+  margin-left: 4%;
+  flex: 0 0 92%;
+}
+
+/* Add background colors to see how much space each column is taking */
+
+.col-1 {
+  background: linear-gradient(145deg, #3a7bd5, #2a5cad);
+  color: #f5f5f5;
+
+  padding: 20px;
+  border-radius: 12px;
+  align-items: center; /* horizontal centering */
+  justify-content: center; /* vertical centering */
+
+  text-align: center; /* centers text */
+
+  /* 3D depth */
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.6),
+    0 6px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* animation */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.col-2 {
+  background: linear-gradient(145deg, #8e2de2, #4a00e0);
+  color: #f5f5f5;
+
+  padding: 20px;
+  border-radius: 12px;
+  align-items: center; /* horizontal centering */
+  justify-content: center; /* vertical centering */
+
+  text-align: center; /* centers text */
+
+  /* 3D depth */
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.6),
+    0 6px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* animation */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.col-3 {
+  background: linear-gradient(145deg, #00c9a7, #008f7a);
+  color: #f5f5f5;
+
+  padding: 20px;
+  border-radius: 12px;
+
+  align-items: center; /* horizontal centering */
+  justify-content: center; /* vertical centering */
+
+  text-align: center; /* centers text */
+
+  /* 3D depth */
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.6),
+    0 6px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* animation */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.col-4 {
+  background: linear-gradient(145deg, #ff9966, #ff5e62);
+  color: #f5f5f5;
+
+  padding: 20px;
+  border-radius: 12px;
+
+  align-items: center; /* horizontal centering */
+  justify-content: center; /* vertical centering */
+
+  text-align: center; /* centers text */
+  /* 3D depth */
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.6),
+    0 6px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* smoother animation */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* When you hover over each of the boxes it makes an effect as if it pops up*/
+.col-1:hover,
+.col-2:hover,
+.col-3:hover,
+.col-4:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 18px 30px rgba(0, 0, 0, 0.8),
+    0 10px 10px rgba(0, 0, 0, 0.5);
+}
+/*MOBILE Defualt*/
+/*All columns by deafult should have the order 0 to display in the correct order it has been put in html*/
+.col-1,
+.col-2,
+.col-3,
+.col-4 {
+  flex: 0 0 92%;
+  order: 0;
+}
+.col-half {
+  flex: 1 0 44%;
+  order: 0;
+}
+/* To apply to a column that needs to be stacked in a different order in a row to appear at the top when page is mini*/
+/*This is only applied to rows with the custom half sized columns*/
+.mobile-order {
+  order: -1;
+}
+
+/* Tablet Landscape Screen Sizes */
+/*All columns by deafult should have the order 0 to display in the correct order it has been put in html*/
+
+@media only screen and (min-width: 480px) {
+  .col-1 {
+    flex: 1 0 44%;
+    order: 0;
+  }
+  .col-2 {
+    flex: 1 0 92%;
+    order: 0;
+  }
+
+  .col-3,
+  .col-4 {
+    flex: 1 0 92%;
+    order: 0;
+  }
+
+  .col-half {
+    flex: 1 0 8%;
+    order: 0;
+  }
+
+  /* To apply to a column that needs to be stacked in a different order in a row to appear at the top when page is mini*/
+  .tablet-order {
+    order: -1;
+  }
+}
+/* Desktop screen Sizes */
+/*All columns by deafult should have the order 0 to display in the correct order it has been put in html*/
+@media only screen and (min-width: 768px) {
+  .col-1 {
+    flex: 0 0 20%;
+    order: 0;
+  }
+
+  .col-2 {
+    flex: 0 0 44%;
+    order: 0;
+  }
+
+  /*Standard size as shown in lecture*/
+  .col-3 {
+    flex: 0 0 68%;
+    order: 0;
+  }
+
+  /*Standard size as shown in lecture*/
+  .col-4 {
+    flex: 0 0 92%;
+    order: 0;
+  }
+  /*To make half a column i just halved the amount of single width column but subtracted pixels for space */
+  .col-half {
+    flex: 0 0 8%;
+    order: 0;
+  }
+}
